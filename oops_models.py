@@ -17,4 +17,32 @@ print(car1.drive())
 print(f" {car2.model} {car2.year} {car2.colour} colour, For sale = {car2.for_sale}")
 print(car2.drive())
 
+# -----------------------------------------------------------
 
+print()
+class BankAccount:
+    def __init__(self, owner:str, balance: float = 0):
+        self.owner = owner
+        self.balance = balance
+
+    def deposite(self, amount: float):
+        if amount > 0:
+            self.balance += amount
+            return self.balance
+
+    def withdraw(self, amount: float):
+        if amount <= self.balance:
+            self.balance -= amount
+            return self.balance
+        
+        else:
+            return "Insufficient balance"
+
+acc = BankAccount("Nikhil", 1000)
+acc2 = BankAccount("Random", 50000)
+print(acc.deposite(500))
+print(acc.withdraw(300))
+print(acc.withdraw(2000))
+
+print()
+print(acc2.deposite(50000))
