@@ -46,3 +46,26 @@ print(acc.withdraw(2000))
 
 print()
 print(acc2.deposite(50000))
+
+# -----------------------------------------------------------
+print()
+
+class ScraperJob:
+    def __init__(self, client_name:str, rows: int):
+        self.client_name = client_name
+        self.rows = rows
+        self.status = "Pending"
+
+    def get_price(self):
+        return (self.rows / 100) * 10
+
+    def mark_done(self):
+        self.status = "Completed"
+        return f"{self.client_name}'s order ({self.rows} rows) is {self.status}! Price: ${self.get_price()}"
+
+
+order1 = ScraperJob("nikhil", 300)
+order2 = ScraperJob("random", 500)
+print(f"{order1.client_name}'s order is {order1.status}")
+print(order1.mark_done())
+print(order2.mark_done())
