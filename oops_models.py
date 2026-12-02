@@ -57,7 +57,7 @@ class ScraperJob:
         self.status = "Pending"
 
     def get_price(self):
-        return (self.rows / 100) * 10
+        return (self.rows // 100) * 10
 
     def mark_done(self):
         self.status = "Completed"
