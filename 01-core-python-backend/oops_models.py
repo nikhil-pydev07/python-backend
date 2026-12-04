@@ -18,8 +18,7 @@ print(f" {car2.model} {car2.year} {car2.colour} colour, For sale = {car2.for_sal
 print(car2.drive())
 
 # -----------------------------------------------------------
-
-print()
+print("="*50)
 class BankAccount:
     def __init__(self, owner:str, balance: float = 0):
         self.owner = owner
@@ -48,7 +47,7 @@ print()
 print(acc2.deposite(50000))
 
 # -----------------------------------------------------------
-print()
+print("="*50)
 
 class ScraperJob:
     def __init__(self, client_name:str, rows: int):
@@ -82,6 +81,24 @@ class PriorityJob(ScraperJob):
         self.status = "Completed"
         return f"{self.client_name}'s urgent order of ({self.rows} rows) is {self.status}! Price: ${self.get_price()}"
 
-
 urgent_order = PriorityJob("Alex", 300)
 print(urgent_order.mark_done())
+
+# -----------------------------------------------------------
+print("="*50)
+class SafeWallet:
+    def __init__(self, owner: str, balance: int = 0):
+        self.owner = owner 
+        self.__balance = balance  # Private attribute (locked from outside)
+
+    def add_money(self, amount: int):
+        if amount > 0:
+            self.__balance += amount
+
+    def get_balance(self):
+        return f"{self.owner}'s safe balance: ${self.__balance}"
+
+wallet = SafeWallet("Nikhil", 100)
+wallet.add_money(50)
+print(wallet.get_balance())
+
