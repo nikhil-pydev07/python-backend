@@ -102,3 +102,24 @@ wallet = SafeWallet("Nikhil", 100)
 wallet.add_money(50)
 print(wallet.get_balance())
 
+# -----------------------------------------------------------
+print("="*50)
+class ScraperAccount:
+    def __init__(self, username: str, credits: int = 100):
+        self.username = username 
+        self.__credits = credits
+
+    def run_scrape(self, rows: int):
+        if rows <= self.__credits:
+            self.__credits -= rows
+            return f"Scraped {rows} rows! Remaining credits: {self.__credits}"
+        else:
+            return "Not enough credits!"
+
+    def check_credits(self):
+        return f"{self.username} has {self.__credits} credits left."
+
+u1 = ScraperAccount("nikhil", 100)
+print(u1.run_scrape(40))
+print(u1.run_scrape(80))
+print(u1.check_credits())
