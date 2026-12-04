@@ -61,7 +61,7 @@ class ScraperJob:
 
     def mark_done(self):
         self.status = "Completed"
-        return f"{self.client_name}'s order ({self.rows} rows) is {self.status}! Price: ${self.get_price()}"
+        return f"{self.client_name}'s order of ({self.rows} rows) is {self.status}! Price: ${self.get_price()}"
 
 
 order1 = ScraperJob("nikhil", 300)
@@ -69,3 +69,19 @@ order2 = ScraperJob("random", 500)
 print(f"{order1.client_name}'s order is {order1.status}")
 print(order1.mark_done())
 print(order2.mark_done())
+
+class PriorityJob(ScraperJob):
+    def __init__(self, client_name: str, rows: int, express_fee: int = 20):
+        super().__init__(client_name, rows)
+        self.express_fee = express_fee 
+
+    def get_price(self):
+        return super().get_price() + self.express_fee
+
+    def mark_done(self):
+        self.status = "Completed"
+        return f"{self.client_name}'s urgent order of ({self.rows} rows) is {self.status}! Price: ${self.get_price()}"
+
+
+urgent_order = PriorityJob("Alex", 300)
+print(urgent_order.mark_done())
