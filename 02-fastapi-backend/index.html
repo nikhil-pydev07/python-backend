@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Nikhil's Lead Scraper App</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 450px; margin: 50px auto; background: #0f172a; color: white; }
+        input, button { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: none; box-sizing: border-box; }
+        button { background: #22c55e; color: black; font-weight: bold; cursor: pointer; }
+        #result { margin-top: 15px; background: #1e293b; padding: 12px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <h2>Create Scraping Order</h2>
+    <input type="text" id="client_name" placeholder="Your Name (e.g. Alex)" required>
+    <input type="text" id="keyword" placeholder="Keyword (e.g. dentists)" required>
+    <input type="text" id="city" placeholder="City (e.g. Austin)" required>
+    <input type="number" id="rows" value="300" placeholder="Number of Rows">
+    <label style="cursor: pointer;"><input type="checkbox" id="express" style="width:auto; cursor: pointer;"> Express Delivery (+$20)</label>
+    <button onclick="sendOrder()">Submit Order to FastAPI</button>
+
+    <div id="result">Response is displayed here...</div>
+
+    <script>
+        async function sendOrder() {
+            const orderData = {
+                client_name: document.getElementById("client_name").value,
+                keyword: document.getElementById("keyword").value,
+                city: document.getElementById("city").value,
+                rows: parseInt(document.getElementById("rows").value),
+                express: document.getElementById("express").checked
+            };
+
+            // Sending JSON data to FastAPI POST URL
+            const response = await fetch("http://127.0.0.1:8000/orders/create", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(orderData)
+            });
+
+            const data = await response.json();
+            document.getElementById("result").innerHTML =
+                `<b>${data.message}</b><br>Order ID: #${data.order.order_id} | Total Price: <b>${data.order.total_price}</b>`;
+        }
+    </script>
+</body>
+</html>

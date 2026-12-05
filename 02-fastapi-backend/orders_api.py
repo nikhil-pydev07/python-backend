@@ -1,7 +1,16 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 app = FastAPI(title="Nikhil's Scraping & Backend API")
+
+# HTML Frontend ko Backend se baat karne ki permission dena
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # 1. Pydantic Security Guard (Exact format/schema of data)
 class ScrapeOrder(BaseModel):
