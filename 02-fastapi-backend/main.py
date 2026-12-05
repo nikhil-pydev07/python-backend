@@ -19,3 +19,14 @@ def estimate_price(keyword: str = "dentists", city: str = "Texas", rows: int = 8
         "rows": rows,
         "estimated_price": f"${price}"
     }
+
+
+@app.get("/product/{product_name}")
+def products(product_name: str, price: int, discount: int = 10):
+    final_price = price -(price * discount/100)
+    return {
+        "product": product_name,
+        "original_price": price,
+        "discount_percent": discount,
+        "final_price": final_price
+    }
