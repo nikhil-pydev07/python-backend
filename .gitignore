@@ -1,3 +1,4 @@
 scratch.py
 venv/
 __pycache__
+*.db
