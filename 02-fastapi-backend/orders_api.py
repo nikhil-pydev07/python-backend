@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
@@ -47,3 +47,10 @@ def create_order(order: ScrapeOrder):
 @app.get("/orders")
 def get_all_orders():
     return {"total_orders": len(orders_db), "orders": orders_db}
+
+@app.get("/orders/{order_id}")
+def orders(order_id: int):
+    for order in orders_db:
+        if order["order_id"] == order_id:
+            return order
+    raise HTTPException(status_code=404, detail="Order not found")
